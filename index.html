@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory & Profit Tracker</title>
+</head>
+<body>
+
+    <!-- APP CONTAINER -->
+    <main>
+
+        <!-- HEADER -->
+        <header>
+            <h1> Sarepta Traders Inventory Dashboard</h1>
+            <p>Simple stock and profit tracking</p>
+        </header>
+
+        <hr>
+
+        <!-- SUMMARY SECTION -->
+        <section id="summary">
+            <h2>Summary</h2>
+            <p>Total Stock Value: <span id="totalStock">0</span></p>
+            <p>Total Revenue: <span id="totalRevenue">0</span></p>
+            <p>Total Profit: <span id="totalProfit">0</span></p>
+        </section>
+
+        <hr>
+        <!-- low stock dashboard -->
+         <div class="card">
+      <h3>Low Stock Alerts</h3>
+      <ul id="stockDashboard">
+        <!-- low stock items -->
+      </ul>
+    </div>
+
+<hr>
+
+<!-- SALES SUMMARY -->
+<section id="salesSummary">
+    <h2>Sales Summary</h2>
+
+    <p>Total Sales Revenue: <span id="summaryRevenue">0</span></p>
+    <p>Total Sales Profit: <span id="summaryProfit">0</span></p>
+
+    <p>Best Selling Product: 
+        <span id="bestSeller">N/A</span>
+    </p>
+
+    <p>Most Profitable Product: 
+        <span id="topProfit">N/A</span>
+    </p>
+</section>
+<hr>
+
+        <!-- ADD PRODUCT -->
+        <section id="add-product">
+            <h2>Add Product</h2>
+
+            <label>
+                Product Name
+                <input type="text" id="productName">
+            </label>
+
+            <label>
+                Quantity
+                <input type="number" id="quantity">
+            </label>
+
+            <label>
+                Cost Price
+                <input type="number" id="costPrice">
+            </label>
+
+            <label>
+                Sell Price
+                <input type="number" id="sellPrice">
+            </label>
+
+            <button id="addProductBtn">Add Product</button>
+        </section>
+
+        <hr>
+        <!--Selling Product-->
+        <section id="sellProduct">
+        <h2>Sell Product</h2>
+
+        <label>
+                Product Name
+                <input type="text" id="productSold">
+            </label>
+
+            <label>
+                Quantity
+                <input type="number" id="quantitySold">
+            </label>
+         
+            <button id="sell">Sale</button>
+
+        </section>
+
+        <hr>
+
+        <!-- INVENTORY LIST -->
+        <section id="inventory">
+            <h2>Inventory</h2>
+
+            <ul id="inventoryList">
+                <!-- products rendered here -->
+            </ul>
+        </section>
+
+        <hr>
+
+<!-- SALES HISTORY -->
+<section id="salesHistorySection">
+    <h2>Sales History</h2>
+    <ul id="salesHistoryList">
+        <!-- sales will render here -->
+    </ul>
+</section>
+
+    </main>
+<script src="inventory .js"></script>
+</body>
+</html>

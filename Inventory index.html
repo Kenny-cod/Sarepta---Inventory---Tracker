@@ -104,6 +104,13 @@
         <!-- INVENTORY LIST -->
         <section id="inventory">
             <h2>Inventory</h2>
+      <label for="search"> Search Items:
+              <input 
+        type="text" 
+        id="search" 
+        placeholder="Search product by name..."
+    >
+    </label>
 
             <ul id="inventoryList">
                 <!-- products rendered here -->
@@ -118,6 +125,28 @@
     <ul id="salesHistoryList">
         <!-- sales will render here -->
     </ul>
+</section>
+
+<section id="editProduct" style="display:none;">
+    <h2>Edit Product</h2>
+
+    <label>
+        Stock to Add
+        <input type="number" id="editStock">
+    </label>
+
+    <label>
+        Sell Price
+        <input type="number" id="editPrice">
+    </label>
+
+    <label >
+        Cost Price
+        <input type="number" id="editCost">
+    </label>
+
+    <button id="saveEdit">Save</button>
+    <button id="cancelEdit">Cancel</button>
 </section>
 
     </main>

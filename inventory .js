@@ -15,24 +15,17 @@ const BestSellingProduct = document.getElementById("bestSeller");
 const profitableProduct = document.getElementById("topProfit");
 const lowStockAlerts = document.getElementById("stockDashboard");
 const display = document.getElementById("inventoryList");
+const searchBar = document.getElementById("search");
 const historyDisplay = document.getElementById("salesHistoryList");
+const editSTock = document.getElementById("editStock");
+const editPrice = document.getElementById("editPrice");
+const editCost = document.getElementById("editCost");
+const saveEditButton =document.getElementById("saveEdit");
+const cancelEditButton = document.getElementById("cancelEdit");
+const formSection = document.getElementById("editProduct");
 
 let products = JSON.parse(localStorage.getItem("items"))||[];
 let salesHistory = JSON.parse(localStorage.getItem("history"))||[];
-//building alertDashbord
-function dashboardAlert(){
-    lowStockAlerts.innerHTML = "";
-    products.forEach(el => {
-    if(el.stock <= 5){
-        let list = document.createElement("li");
-        list.textContent = `${el.item} is low in stock ${el.stock}items left  ⚠ LOW STOCK`;
-         lowStockAlerts.appendChild(list);
-    }
-   
-    });
-}
-//end
-
 
 //adding product logic
 function addingProduct(){
@@ -64,6 +57,7 @@ function addingProduct(){
    sellPrice.value = "";
 
 }
+addButton.addEventListener("click",addingProduct);
 //end
 
 
@@ -126,6 +120,20 @@ let timestamp = new Date().toLocaleString();
    
 }
 
+//end
+
+//building alertDashbord
+function dashboardAlert(){
+    lowStockAlerts.innerHTML = "";
+    products.forEach(el => {
+    if(el.stock <= 5){
+        let list = document.createElement("li");
+        list.textContent = `${el.item} is low in stock ${el.stock}items left  ⚠ LOW STOCK`;
+         lowStockAlerts.appendChild(list);
+    }
+   
+    });
+}
 //end
 
 
@@ -237,13 +245,61 @@ window.onload = () => {
     dashboardAlert();
 };
 
-function displaying(){
+function displaying(deflt = products){
     display.innerHTML = "";
-    products.forEach(el => {
+    deflt.forEach((el, index) => {
     let list = document.createElement("li")
-    list.textContent = `Product:${el.item} || Quantity:${el.stock} || CostPrice:${el.buy} || SellPrice:${el.price}`;
+    list.innerHTML = `Product:${el.item} || Quantity:${el.stock} || CostPrice:${el.buy} || SellPrice:${el.price} <button data-index="${index}">Edit</button>`;// data-index means “This button belongs to products[index]”
     display.appendChild(list);
     });
 }
 
-addButton.addEventListener("click",addingProduct);
+display.addEventListener("click",function(e){// this is event delegation attach listener to the parent so it reads any child that is clicked,Thats why we used display instead of single attachments;
+    if(e.target.tagName === "BUTTON"){
+        let index = e.target.dataset.index;
+        openForm(index);
+    }
+});
+
+
+let currentIndex = null;
+function openForm(index){
+formSection.style.display = "block";
+let product = products[index];
+editPrice.value = product.price;
+editSTock.value = product.stock;
+editCost.value = product.buy;
+currentIndex = index;
+}
+
+
+saveEditButton.addEventListener("click",()=>{
+      let productChanged = products[currentIndex];
+        let newPrice = Number(editPrice.value);
+        let newCost = Number(editCost.value);
+        let newStock = Number(editSTock.value);
+        productChanged.price = newPrice;
+        productChanged.stock = newStock;
+        productChanged.buy = newCost;  
+
+           localStorage.setItem("items", JSON.stringify(products));
+
+    // Re-render inventory list
+    displaying();
+
+    // Hide the form
+    formSection.style.display = "none";
+
+    // Reset currentEditIndex
+    currentIndex = null;
+    })
+
+cancelEditButton.addEventListener("click",()=>{
+    formSection.style.display = "none";
+})
+
+searchBar.addEventListener("input",()=>{
+    let searchedWord = searchBar.value.toLowerCase();
+    let searching = products.filter(word => word.item.toLowerCase().includes(searchedWord));
+    displaying(searching);
+})
